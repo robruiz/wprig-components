@@ -1,0 +1,8 @@
+{
+  "name": "ContactForm",
+  "version": "1.0.0",
+  "description": "A robust contact form component.",
+  "author": "WP Rig",
+  "license": "GPL-3.0-or-later",
+  "type": "component"
+}

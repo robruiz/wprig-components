@@ -1,0 +1,37 @@
+name: Validate Components
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Component Structure
+        run: |
+          for component in */; do
+            if [ -d "$component" ] && [ "$component" != "docs/" ] && [ "$component" != ".github/" ] && [ "$component" != "wprig-components/" ]; then
+              echo "Validating $component..."
+              
+              # Check for required files
+              for file in "Component.php" "manifest.json" "SPEC.md" "SKILL.md"; do
+                if [ ! -f "$component/$file" ]; then
+                  echo "::error file=$component/$file::Missing $file in $component"
+                  exit 1
+                fi
+              done
+
+              # Validate manifest.json is valid JSON
+              if ! jq . "$component/manifest.json" > /dev/null; then
+                echo "::error file=$component/manifest.json::Invalid manifest.json in $component"
+                exit 1
+              fi
+              
+              echo "✓ $component is valid."
+            fi
+          done

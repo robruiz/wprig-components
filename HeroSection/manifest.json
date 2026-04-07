@@ -1,0 +1,8 @@
+{
+  "name": "HeroSection",
+  "version": "1.0.0",
+  "description": "A responsive Hero Section component.",
+  "author": "WP Rig",
+  "license": "GPL-3.0-or-later",
+  "type": "component"
+}
